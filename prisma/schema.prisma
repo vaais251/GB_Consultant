@@ -1,0 +1,121 @@
+// GB Guide — Prisma Schema
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ===================================================
+// Enums
+// ===================================================
+
+enum Role {
+  CLIENT
+  EXPERT
+  ADMIN
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  COMPLETED
+}
+
+// ===================================================
+// Auth Models (NextAuth.js v5 / Adapter)
+// ===================================================
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ===================================================
+// Core Application Models
+// ===================================================
+
+model User {
+  id            String    @id @default(cuid())
+  fullName      String
+  email         String    @unique
+  password      String?   // nullable for OAuth users
+  country       String?
+  role          Role      @default(CLIENT)
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  // NextAuth relations
+  accounts      Account[]
+  sessions      Session[]
+
+  // App-level relations
+  expertProfile ExpertProfile?
+  bookingsAsClient Booking[]   @relation("ClientBookings")
+  bookingsAsExpert Booking[]   @relation("ExpertBookings")
+}
+
+model ExpertProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  photoUrl  String?
+  bio       String   @db.Text
+  languages String[] // e.g. ["English", "Urdu", "Shina"]
+  baseRate  Float    // USD per hour
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Booking {
+  id                   String        @id @default(cuid())
+  clientId             String
+  expertId             String
+  scheduledAt          DateTime
+  status               BookingStatus @default(PENDING)
+  preConsultationForm  Json?         // Flexible JSON for intake form data
+  meetingLink          String?
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @updatedAt
+
+  client User @relation("ClientBookings", fields: [clientId], references: [id])
+  expert User @relation("ExpertBookings", fields: [expertId], references: [id])
+}
