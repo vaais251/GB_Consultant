@@ -26,6 +26,12 @@ enum BookingStatus {
   COMPLETED
 }
 
+enum PaymentStatus {
+  UNPAID
+  PAID
+  REFUNDED
+}
+
 // ===================================================
 // Auth Models (NextAuth.js v5 / Adapter)
 // ===================================================
@@ -86,9 +92,10 @@ model User {
   sessions      Session[]
 
   // App-level relations
-  expertProfile ExpertProfile?
-  bookingsAsClient Booking[]   @relation("ClientBookings")
-  bookingsAsExpert Booking[]   @relation("ExpertBookings")
+  expertProfile    ExpertProfile?
+  bookingsAsClient Booking[]            @relation("ClientBookings")
+  bookingsAsExpert Booking[]            @relation("ExpertBookings")
+  availability     ExpertAvailability[]
 }
 
 model ExpertProfile {
@@ -110,7 +117,10 @@ model Booking {
   clientId             String
   expertId             String
   scheduledAt          DateTime
+  durationMinutes      Int           @default(60)
   status               BookingStatus @default(PENDING)
+  paymentStatus        PaymentStatus @default(UNPAID)
+  totalAmount          Float         @default(0)
   preConsultationForm  Json?         // Flexible JSON for intake form data
   meetingLink          String?
   createdAt            DateTime      @default(now())
@@ -118,4 +128,16 @@ model Booking {
 
   client User @relation("ClientBookings", fields: [clientId], references: [id])
   expert User @relation("ExpertBookings", fields: [expertId], references: [id])
+}
+
+model ExpertAvailability {
+  id        String @id @default(cuid())
+  expertId  String
+  dayOfWeek Int    // 0=Sunday, 1=Monday … 6=Saturday
+  startHour Int    // 0–23 (UTC)
+  endHour   Int    // 0–23 (UTC)
+
+  expert User @relation(fields: [expertId], references: [id], onDelete: Cascade)
+
+  @@unique([expertId, dayOfWeek, startHour])
 }

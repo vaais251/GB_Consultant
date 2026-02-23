@@ -77,43 +77,50 @@ export default function DestinationsPage() {
     return (
         <>
             {/* Hero */}
-            <section className="relative pt-32 pb-20 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900" />
-                <Image src="/skardu.png" alt="Skardu" fill className="object-cover opacity-25 mix-blend-luminosity" priority />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-transparent to-transparent" />
+            <section className="relative pt-32 pb-24 overflow-hidden">
+                <div className="absolute inset-0 bg-slate-950" />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950" />
+                <Image src="/skardu.png" alt="Skardu" fill className="object-cover opacity-30 mix-blend-screen animate-fade-in" priority />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20" />
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <span className="text-emerald-400 font-semibold text-sm uppercase tracking-wider">Explore GB</span>
-                    <h1 className="text-4xl md:text-6xl font-extrabold text-white mt-4 leading-tight">
-                        Destinations & <span className="text-emerald-400">Partner Tours</span>
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
+                    <div className="inline-flex items-center gap-2.5 bg-white/5 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10 shadow-2xl mb-8 animate-fade-in-up">
+                        <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse" />
+                        <span className="text-xs font-semibold text-emerald-50 uppercase tracking-wider">
+                            Explore GB
+                        </span>
+                    </div>
+                    <h1 className="text-5xl md:text-7xl font-black text-white mt-4 leading-[1.1] drop-shadow-2xl animate-fade-in-up delay-100">
+                        Destinations & <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text text-transparent drop-shadow-sm">Partner Tours</span>
                     </h1>
-                    <p className="text-slate-300 mt-6 text-lg max-w-2xl mx-auto">
+                    <p className="text-slate-300 mt-8 text-xl max-w-3xl mx-auto leading-relaxed font-light drop-shadow animate-fade-in-up delay-200">
                         Immerse yourself in the breathtaking regions of Gilgit-Baltistan — from ancient Silk Road towns to the base of the world&apos;s mightiest peaks.
                     </p>
                 </div>
             </section>
 
             {/* Regions Grid */}
-            <section className="py-24 bg-slate-50">
+            <section className="py-32 bg-slate-50 relative overflow-hidden">
+                <div className="absolute top-40 left-0 w-1/3 h-1/3 bg-teal-100/30 rounded-full blur-[150px] -z-10" />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                        <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Iconic Regions</span>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Explore Gilgit-Baltistan</h2>
+                    <div className="text-center mb-24">
+                        <span className="text-emerald-600 font-bold text-sm uppercase tracking-widest">Iconic Regions</span>
+                        <h2 className="text-4xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">Explore Gilgit-Baltistan</h2>
                     </div>
 
-                    <div className="space-y-16">
+                    <div className="space-y-24">
                         {regions.map((region, i) => (
                             <div
                                 key={region.name}
-                                className={`grid grid-cols-1 lg:grid-cols-2 gap-10 items-center ${i % 2 === 1 ? 'lg:direction-rtl' : ''
+                                className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center ${i % 2 === 1 ? 'lg:direction-rtl' : ''
                                     }`}
                             >
                                 {/* Image — alternate sides */}
-                                <div className={`relative h-80 lg:h-[420px] rounded-3xl overflow-hidden shadow-2xl ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-                                    <Image src={region.image} alt={region.name} fill className="object-cover" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/50 to-transparent" />
-                                    <div className="absolute top-5 left-5">
-                                        <span className="inline-block bg-white/10 backdrop-blur-md text-white text-xs font-medium px-3 py-1.5 rounded-full border border-white/20">
+                                <div className={`relative h-[480px] lg:h-[600px] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-emerald-900/10 group ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                                    <Image src={region.image} alt={region.name} fill className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/10 to-transparent" />
+                                    <div className="absolute top-6 left-6">
+                                        <span className="inline-block bg-white/20 backdrop-blur-md text-white text-sm font-semibold px-4 py-2 rounded-full border border-white/20 shadow-lg">
                                             {region.tagline}
                                         </span>
                                     </div>
@@ -121,13 +128,13 @@ export default function DestinationsPage() {
 
                                 {/* Info */}
                                 <div className={`${i % 2 === 1 ? 'lg:order-1' : ''}`}>
-                                    <h3 className="text-3xl font-extrabold text-slate-900 mb-4">{region.name}</h3>
-                                    <p className="text-slate-500 leading-relaxed mb-6">{region.description}</p>
-                                    <div className="flex flex-wrap gap-2 mb-6">
+                                    <h3 className="text-4xl lg:text-5xl font-black text-slate-900 mb-6 tracking-tight">{region.name}</h3>
+                                    <p className="text-slate-600 text-lg leading-relaxed mb-8">{region.description}</p>
+                                    <div className="flex flex-wrap gap-3 mb-10">
                                         {region.highlights.map((h) => (
                                             <span
                                                 key={h}
-                                                className="px-3 py-1.5 bg-white border border-slate-200 text-slate-600 rounded-full text-xs font-medium shadow-sm"
+                                                className="px-4 py-2 bg-white border border-slate-200/60 text-slate-700 rounded-full text-sm font-semibold shadow-sm hover:border-emerald-300 transition-colors"
                                             >
                                                 📍 {h}
                                             </span>
@@ -135,10 +142,10 @@ export default function DestinationsPage() {
                                     </div>
                                     <Link
                                         href="/auth"
-                                        className="inline-flex items-center gap-2 px-6 py-3 bg-slate-900 hover:bg-emerald-600 text-white rounded-xl text-sm font-medium transition-all"
+                                        className="inline-flex items-center gap-2 px-8 py-4 bg-slate-900 hover:bg-emerald-600 text-white rounded-full text-base font-bold transition-all shadow-[0_8px_30px_rgb(15,23,42,0.2)] hover:shadow-[0_8px_40px_rgb(16,185,129,0.3)] hover:-translate-y-1"
                                     >
                                         Plan Your Trip
-                                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                                     </Link>
                                 </div>
                             </div>
@@ -148,54 +155,61 @@ export default function DestinationsPage() {
             </section>
 
             {/* Partner Tours */}
-            <section className="py-24 bg-white">
+            <section className="py-32 bg-white relative overflow-hidden">
+                <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-1/2 bg-emerald-50/50 rounded-[100%] blur-[120px] -z-10" />
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                        <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">DTS Licensed</span>
-                        <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Partner Tour Packages</h2>
-                        <p className="text-slate-500 mt-4 max-w-xl mx-auto">
+                    <div className="text-center mb-20">
+                        <span className="text-emerald-600 font-bold text-sm uppercase tracking-widest">DTS Licensed</span>
+                        <h2 className="text-4xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">Partner Tour Packages</h2>
+                        <p className="text-slate-600 mt-6 max-w-2xl mx-auto text-lg leading-relaxed">
                             Curated multi-day tours operated by DTS-licensed partners. All prices include accommodation, transport, and expert guidance.
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                         {partnerTours.map((tour) => (
                             <div
                                 key={tour.name}
-                                className="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 hover:shadow-xl transition-all duration-300 group"
+                                className="bg-slate-50 rounded-[2rem] p-10 border border-slate-200/60 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-900/5 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden flex flex-col justify-between"
                             >
-                                <div className="flex items-start justify-between mb-4">
-                                    <div>
-                                        <h3 className="text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors">
-                                            {tour.name}
-                                        </h3>
-                                        <p className="text-slate-400 text-xs mt-1">{tour.operator}</p>
-                                    </div>
-                                    <div className="text-right">
-                                        <p className="text-2xl font-bold text-emerald-600">{tour.price}</p>
-                                        <p className="text-slate-400 text-xs">per person</p>
-                                    </div>
-                                </div>
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-100 rounded-bl-full blur-3xl opacity-0 group-hover:opacity-50 transition-opacity duration-500 -z-10" />
 
-                                <div className="inline-block bg-emerald-50 text-emerald-700 text-xs font-medium px-3 py-1 rounded-full border border-emerald-100 mb-4">
-                                    📍 {tour.region}
-                                </div>
-
-                                <div className="grid grid-cols-2 gap-2 mb-6">
-                                    {tour.highlights.map((h) => (
-                                        <div key={h} className="flex items-center gap-2 text-slate-500 text-sm">
-                                            <svg className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" /></svg>
-                                            {h}
+                                <div>
+                                    <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-8 gap-4">
+                                        <div>
+                                            <h3 className="text-2xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors tracking-tight">
+                                                {tour.name}
+                                            </h3>
+                                            <p className="text-slate-500 text-sm mt-2 font-medium">{tour.operator}</p>
                                         </div>
-                                    ))}
+                                        <div className="text-left sm:text-right">
+                                            <p className="text-3xl font-black text-emerald-600">{tour.price}</p>
+                                            <p className="text-slate-400 text-xs font-semibold uppercase tracking-wider mt-1">per person</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="inline-flex items-center gap-2 bg-emerald-50 text-emerald-700 text-sm font-bold px-4 py-2 rounded-full border border-emerald-100 mb-8 shadow-sm">
+                                        📍 {tour.region}
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                                        {tour.highlights.map((h) => (
+                                            <div key={h} className="flex items-center gap-3 text-slate-600 font-medium">
+                                                <div className="w-5 h-5 rounded-full bg-emerald-100 flex items-center justify-center flex-shrink-0">
+                                                    <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
+                                                </div>
+                                                {h}
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
 
                                 <Link
                                     href="/auth"
-                                    className="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-500 text-sm font-semibold transition-colors"
+                                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-slate-900 hover:bg-emerald-600 text-white px-8 py-4 rounded-full text-sm font-bold transition-all shadow-lg shadow-slate-900/10 hover:shadow-emerald-600/30"
                                 >
                                     Book This Tour
-                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                                 </Link>
                             </div>
                         ))}

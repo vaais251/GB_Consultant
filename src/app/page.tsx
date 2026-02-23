@@ -24,51 +24,53 @@ export default async function HomePage() {
   return (
     <>
       {/* ═══════════════ HERO ═══════════════ */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
         {/* BG layers */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900" />
+        <div className="absolute inset-0 bg-slate-950" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950" />
         <Image
           src="/passu-cones.png"
           alt="Passu Cones, Gilgit-Baltistan"
           fill
-          className="object-cover opacity-25 mix-blend-luminosity"
+          className="object-cover opacity-30 mix-blend-screen animate-fade-in"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20" />
 
         {/* Hero Content */}
         <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-20">
-          <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 mb-8 animate-fade-in-up">
-            <div className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span className="text-xs font-medium text-slate-200 uppercase tracking-wider">
-              Gilgit-Baltistan&apos;s #1 Expert Platform
+          <div className="inline-flex items-center gap-2.5 bg-white/5 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10 shadow-2xl mb-8 animate-fade-in-up">
+            <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse" />
+            <span className="text-xs font-semibold text-emerald-50 uppercase tracking-wider">
+              Gilgit-Baltistan&apos;s Premium Guide Platform
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-6 animate-fade-in-up delay-100">
+          <h1 className="text-5xl sm:text-6xl md:text-8xl font-black text-white tracking-tight leading-[1.05] mb-6 animate-fade-in-up delay-100 drop-shadow-2xl">
             Discover the
             <br />
-            <span className="bg-gradient-to-r from-emerald-400 to-teal-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text text-transparent drop-shadow-sm">
               Roof of the World
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed font-light mb-10 animate-fade-in-up delay-200">
+          <p className="text-lg md:text-2xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-light mb-10 animate-fade-in-up delay-200 drop-shadow">
             Connect with certified local experts, plan unforgettable adventures, and explore the majestic Karakoram, Himalaya, and Hindu Kush ranges.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-up delay-300">
+          <div className="flex flex-col sm:flex-row gap-5 justify-center animate-fade-in-up delay-300">
             <Link
               href="/auth"
-              className="px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white rounded-2xl font-semibold transition-all shadow-2xl shadow-emerald-500/25 hover:shadow-emerald-500/40 hover:-translate-y-1 text-sm"
+              className="px-8 py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white rounded-full font-bold transition-all shadow-[0_8px_30px_rgb(16,185,129,0.3)] hover:shadow-[0_8px_40px_rgb(16,185,129,0.5)] hover:-translate-y-1 text-base tracking-wide flex items-center justify-center gap-2"
             >
-              Book a Consultation — Free
+              Book Consultation — Free
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
             </Link>
             <Link
               href="/destinations"
-              className="px-8 py-4 bg-white/10 hover:bg-white/15 backdrop-blur-md text-white rounded-2xl font-medium transition-all border border-white/20 hover:border-white/30 text-sm"
+              className="px-8 py-4 bg-white/5 hover:bg-white/10 backdrop-blur-lg text-white rounded-full font-semibold transition-all border border-white/10 hover:border-white/20 text-base tracking-wide flex items-center justify-center gap-2"
             >
-              Explore Destinations →
+              Explore Destinations
             </Link>
           </div>
 
@@ -134,16 +136,19 @@ export default async function HomePage() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="relative bg-white rounded-3xl p-8 border border-slate-100 hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 group"
+                className="relative bg-white rounded-3xl p-8 border border-slate-200/60 hover:border-emerald-500/30 shadow-sm hover:shadow-2xl hover:shadow-emerald-500/5 transition-all duration-300 group overflow-hidden"
               >
-                <div className="absolute top-6 right-6 text-6xl font-black text-slate-100 group-hover:text-emerald-50 transition-colors">
-                  {item.step}
+                <div className="absolute -top-10 -right-10 w-40 h-40 bg-emerald-50 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="relative z-10">
+                  <div className="absolute top-2 right-2 text-6xl font-black text-slate-50 group-hover:text-emerald-50/50 transition-colors duration-500 select-none">
+                    {item.step}
+                  </div>
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-8 group-hover:bg-emerald-500 group-hover:text-white transition-colors shadow-sm">
+                    {item.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-3">{item.title}</h3>
+                  <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
                 </div>
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
-                  {item.icon}
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{item.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -182,45 +187,47 @@ export default async function HomePage() {
               </code>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {experts.map((expert) => (
                 <div
                   key={expert.id}
-                  className="bg-white rounded-3xl border border-slate-100 overflow-hidden hover:shadow-xl hover:border-emerald-100 transition-all duration-300 group"
+                  className="bg-white rounded-[2rem] border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-200/50 hover:border-emerald-100 transition-all duration-300 group flex flex-col"
                 >
                   {/* Photo */}
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative h-64 overflow-hidden">
                     <Image
                       src={expert.expertProfile?.photoUrl || '/passu-cones.png'}
                       alt={expert.fullName}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="object-cover group-hover:scale-110 transition-transform duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4">
-                      <h3 className="text-white font-bold text-lg">{expert.fullName}</h3>
-                      <p className="text-emerald-300 text-sm font-medium">
-                        ${expert.expertProfile?.baseRate}/hr
-                      </p>
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80" />
+                    <div className="absolute bottom-5 left-5 right-5">
+                      <h3 className="text-white font-bold text-2xl drop-shadow-md">{expert.fullName}</h3>
+                      <div className="mt-1 flex items-center gap-2">
+                        <span className="text-emerald-300 text-sm font-semibold tracking-wide">
+                          ${expert.expertProfile?.baseRate}/hr
+                        </span>
+                      </div>
                     </div>
                     {expert.expertProfile?.isActive && (
-                      <div className="absolute top-4 right-4 flex items-center gap-1.5 bg-emerald-500/90 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                        <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-                        <span className="text-white text-xs font-medium">Active</span>
+                      <div className="absolute top-5 right-5 flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full shadow-lg">
+                        <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,1)] animate-pulse" />
+                        <span className="text-white text-xs font-semibold tracking-wide">Active</span>
                       </div>
                     )}
                   </div>
 
                   {/* Info */}
-                  <div className="p-6">
-                    <p className="text-slate-500 text-sm leading-relaxed line-clamp-3 mb-4">
+                  <div className="p-6 flex flex-col flex-1">
+                    <p className="text-slate-500 text-sm leading-relaxed line-clamp-3 mb-5 flex-1">
                       {expert.expertProfile?.bio}
                     </p>
-                    <div className="flex flex-wrap gap-1.5 mb-4">
+                    <div className="flex flex-wrap gap-2 mb-6">
                       {expert.expertProfile?.languages?.map((lang: string) => (
                         <span
                           key={lang}
-                          className="px-2.5 py-1 bg-slate-50 text-slate-600 rounded-lg text-xs font-medium border border-slate-100"
+                          className="px-3 py-1 bg-slate-50 text-slate-600 rounded-full text-xs font-semibold border border-slate-200/60"
                         >
                           {lang}
                         </span>
@@ -228,9 +235,10 @@ export default async function HomePage() {
                     </div>
                     <Link
                       href="/auth"
-                      className="block w-full text-center py-2.5 bg-slate-900 hover:bg-emerald-600 text-white rounded-xl text-sm font-medium transition-all"
+                      className="flex items-center justify-center gap-2 w-full py-3.5 bg-slate-900 hover:bg-emerald-600 text-white rounded-2xl text-sm font-semibold transition-colors shadow-lg shadow-slate-900/10 hover:shadow-emerald-600/20"
                     >
                       Book Consultation
+                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
                     </Link>
                   </div>
                 </div>
@@ -241,14 +249,17 @@ export default async function HomePage() {
       </section>
 
       {/* ═══════════════ DESTINATIONS PREVIEW ═══════════════ */}
-      <section className="py-24 bg-slate-50">
+      <section className="py-24 bg-slate-50 relative overflow-hidden">
+        {/* Subtle background decoration */}
+        <div className="absolute top-0 right-0 w-1/2 h-1/2 bg-emerald-50/50 rounded-full blur-[100px] -z-10" />
+
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <span className="text-emerald-600 font-semibold text-sm uppercase tracking-wider">Top Destinations</span>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-3">Where Will You Go?</h2>
+          <div className="text-center mb-16">
+            <span className="text-emerald-600 font-bold text-sm uppercase tracking-widest">Top Destinations</span>
+            <h2 className="text-4xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">Where Will You Go?</h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               { name: 'Hunza Valley', img: '/hunza-valley.png', desc: 'Ancient forts, terraced orchards, and the Karakoram Highway.' },
               { name: 'Skardu', img: '/skardu.png', desc: 'Gateway to K2, Shangrila Lake, and Deosai Plains.' },
@@ -257,53 +268,58 @@ export default async function HomePage() {
               <Link
                 key={dest.name}
                 href="/destinations"
-                className="relative h-72 rounded-3xl overflow-hidden group cursor-pointer"
+                className="relative h-80 rounded-[2rem] overflow-hidden group cursor-pointer shadow-lg hover:shadow-2xl hover:shadow-emerald-900/10 transition-all duration-500 block"
               >
-                <Image src={dest.img} alt={dest.name} fill className="object-cover group-hover:scale-110 transition-transform duration-700" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
-                <div className="absolute bottom-6 left-6 right-6">
-                  <h3 className="text-white text-xl font-bold mb-1">{dest.name}</h3>
-                  <p className="text-slate-300 text-sm">{dest.desc}</p>
+                <Image src={dest.img} alt={dest.name} fill className="object-cover group-hover:scale-110 group-hover:rotate-1 transition-all duration-700 ease-out" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute bottom-0 left-0 right-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+                  <h3 className="text-white text-3xl font-bold mb-2 drop-shadow-lg">{dest.name}</h3>
+                  <p className="text-slate-300 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">{dest.desc}</p>
                 </div>
               </Link>
             ))}
           </div>
 
-          <div className="text-center mt-10">
+          <div className="text-center mt-16">
             <Link
               href="/destinations"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-white border border-slate-200 hover:border-emerald-300 text-slate-700 hover:text-emerald-600 rounded-xl text-sm font-medium transition-all shadow-sm hover:shadow-md"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-white border-2 border-slate-100 hover:border-emerald-200 text-slate-700 hover:text-emerald-700 rounded-full text-base font-bold transition-all shadow-sm hover:shadow-xl hover:shadow-emerald-500/5 hover:-translate-y-1"
             >
-              View All Destinations
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+              Explore All Regions
+              <svg className="w-5 h-5 flex-shrink-0 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
             </Link>
           </div>
         </div>
       </section>
 
       {/* ═══════════════ CTA BANNER ═══════════════ */}
-      <section className="relative py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900" />
-        <Image src="/fairy-meadows.png" alt="Fairy Meadows" fill className="object-cover opacity-20 mix-blend-luminosity" />
-        <div className="absolute inset-0 bg-gradient-to-r from-emerald-950/60 to-transparent" />
+      <section className="relative py-32 overflow-hidden">
+        {/* Advanced gradients & noise */}
+        <div className="absolute inset-0 bg-slate-950" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/60 via-slate-950 to-slate-950" />
+        <Image src="/fairy-meadows.png" alt="Fairy Meadows" fill className="object-cover opacity-20 mix-blend-screen" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
-          <h2 className="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-6">
-            Ready to Experience the <span className="text-emerald-400">Magic of GB?</span>
+          <div className="inline-block mb-6">
+            <div className="w-16 h-1 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full mx-auto" />
+          </div>
+          <h2 className="text-4xl md:text-6xl font-black text-white leading-tight mb-8 tracking-tight drop-shadow-2xl">
+            Experience the <span className="bg-gradient-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">Magic of GB</span>
           </h2>
-          <p className="text-slate-300 text-lg max-w-2xl mx-auto mb-10">
+          <p className="text-slate-300 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
             Join thousands of adventurers who trust GB Guide for safe, authentic, and unforgettable journeys through Pakistan&apos;s northern frontier.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-5 justify-center items-center">
             <Link
               href="/auth"
-              className="px-8 py-4 bg-white text-slate-900 font-semibold rounded-2xl hover:bg-emerald-50 transition-all shadow-2xl hover:-translate-y-1 text-sm"
+              className="w-full sm:w-auto px-10 py-5 bg-white text-slate-900 font-bold rounded-full hover:bg-emerald-50 transition-all shadow-[0_8px_30px_rgb(255,255,255,0.2)] hover:shadow-[0_8px_40px_rgb(255,255,255,0.3)] hover:-translate-y-1 text-base flex justify-center items-center gap-2"
             >
               Create Free Account
             </Link>
             <Link
               href="/pricing"
-              className="px-8 py-4 bg-white/10 backdrop-blur-md text-white font-medium rounded-2xl border border-white/20 hover:bg-white/20 transition-all text-sm"
+              className="w-full sm:w-auto px-10 py-5 bg-white/5 backdrop-blur-xl text-white font-semibold rounded-full border border-white/10 hover:bg-white/10 hover:border-white/20 transition-all text-base flex justify-center items-center gap-2"
             >
               View Pricing
             </Link>

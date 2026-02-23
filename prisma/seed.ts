@@ -80,7 +80,7 @@ async function main() {
             continue;
         }
 
-        await prisma.user.create({
+        const user = await prisma.user.create({
             data: {
                 fullName: expert.fullName,
                 email: expert.email,
@@ -98,7 +98,15 @@ async function main() {
                 },
             },
         });
-        console.log(`  ✅ Expert: ${expert.fullName}`);
+
+        // Create availability: Mon–Sat, 9am–5pm UTC
+        for (let day = 1; day <= 6; day++) {
+            await prisma.expertAvailability.create({
+                data: { expertId: user.id, dayOfWeek: day, startHour: 9, endHour: 17 },
+            });
+        }
+
+        console.log(`  ✅ Expert: ${expert.fullName} (+ availability Mon-Sat 9-17 UTC)`);
     }
 
     // Create admin
