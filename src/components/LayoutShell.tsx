@@ -7,12 +7,16 @@ import Footer from '@/components/Footer';
 export default function LayoutShell({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const isDashboard = pathname.startsWith('/dashboard');
+    const isAuth = pathname.startsWith('/auth');
+    const hideChrome = isDashboard || isAuth;
 
     return (
         <>
-            {!isDashboard && <Navbar />}
-            {children}
-            {!isDashboard && <Footer />}
+            {!hideChrome && <Navbar />}
+            <main className="flex flex-col min-h-screen w-full">
+                {children}
+            </main>
+            {!hideChrome && <Footer />}
         </>
     );
 }

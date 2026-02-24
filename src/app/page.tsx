@@ -6,16 +6,22 @@ import { prisma } from '@/lib/prisma';
 export const dynamic = 'force-dynamic';
 
 async function getFeaturedExperts() {
-  const experts = await prisma.user.findMany({
-    where: {
-      role: 'EXPERT',
-      expertProfile: { isActive: true },
-    },
-    include: { expertProfile: true },
-    take: 6,
-    orderBy: { createdAt: 'desc' },
-  });
-  return experts;
+  try {
+    const experts = await prisma.user.findMany({
+      where: {
+        role: 'EXPERT',
+        expertProfile: { isActive: true },
+      },
+      include: { expertProfile: true },
+      take: 6,
+      orderBy: { createdAt: 'desc' },
+    });
+    return experts;
+  } catch {
+    // Gracefully handle DB connection failures so the page still renders
+    console.error('Failed to fetch experts — database may be offline.');
+    return [];
+  }
 }
 
 export default async function HomePage() {
@@ -26,16 +32,16 @@ export default async function HomePage() {
       {/* ═══════════════ HERO ═══════════════ */}
       <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
         {/* BG layers */}
-        <div className="absolute inset-0 bg-slate-950" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950" />
+        <div className="absolute inset-0 bg-slate-950 -z-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950 -z-20" />
         <Image
-          src="/passu-cones.png"
+          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000"
           alt="Passu Cones, Gilgit-Baltistan"
           fill
-          className="object-cover opacity-30 mix-blend-screen animate-fade-in"
+          className="object-cover opacity-30 mix-blend-screen animate-fade-in -z-10"
           priority
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20 -z-10" />
 
         {/* Hero Content */}
         <div className="relative z-10 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto pt-20">
@@ -46,7 +52,7 @@ export default async function HomePage() {
             </span>
           </div>
 
-          <h1 className="text-5xl sm:text-6xl md:text-8xl font-black text-white tracking-tight leading-[1.05] mb-6 animate-fade-in-up delay-100 drop-shadow-2xl">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-black text-white tracking-tight leading-[1.05] mb-6 animate-fade-in-up delay-100 drop-shadow-2xl">
             Discover the
             <br />
             <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-400 bg-clip-text text-transparent drop-shadow-sm">
@@ -194,14 +200,14 @@ export default async function HomePage() {
                   className="bg-white rounded-[2rem] border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-200/50 hover:border-emerald-100 transition-all duration-300 group flex flex-col"
                 >
                   {/* Photo */}
-                  <div className="relative h-64 overflow-hidden">
+                  <div className="relative h-64 w-full overflow-hidden">
                     <Image
-                      src={expert.expertProfile?.photoUrl || '/passu-cones.png'}
+                      src={expert.expertProfile?.photoUrl || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800'}
                       alt={expert.fullName}
                       fill
-                      className="object-cover group-hover:scale-110 transition-transform duration-700"
+                      className="object-cover group-hover:scale-110 transition-transform duration-700 -z-10"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent opacity-80 pointer-events-none" />
                     <div className="absolute bottom-5 left-5 right-5">
                       <h3 className="text-white font-bold text-2xl drop-shadow-md">{expert.fullName}</h3>
                       <div className="mt-1 flex items-center gap-2">
@@ -261,17 +267,17 @@ export default async function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
-              { name: 'Hunza Valley', img: '/hunza-valley.png', desc: 'Ancient forts, terraced orchards, and the Karakoram Highway.' },
-              { name: 'Skardu', img: '/skardu.png', desc: 'Gateway to K2, Shangrila Lake, and Deosai Plains.' },
-              { name: 'Fairy Meadows', img: '/fairy-meadows.png', desc: 'The meadow of dreams beneath Nanga Parbat.' },
+              { name: 'Hunza Valley', img: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000', desc: 'Ancient forts, terraced orchards, and the Karakoram Highway.' },
+              { name: 'Skardu', img: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=1000', desc: 'Gateway to K2, Shangrila Lake, and Deosai Plains.' },
+              { name: 'Fairy Meadows', img: 'https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1000', desc: 'The meadow of dreams beneath Nanga Parbat.' },
             ].map((dest) => (
               <Link
                 key={dest.name}
                 href="/destinations"
                 className="relative h-80 rounded-[2rem] overflow-hidden group cursor-pointer shadow-lg hover:shadow-2xl hover:shadow-emerald-900/10 transition-all duration-500 block"
               >
-                <Image src={dest.img} alt={dest.name} fill className="object-cover group-hover:scale-110 group-hover:rotate-1 transition-all duration-700 ease-out" />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
+                <Image src={dest.img} alt={dest.name} fill className="object-cover group-hover:scale-110 group-hover:rotate-1 transition-all duration-700 ease-out -z-10" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/40 to-transparent opacity-90 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                 <div className="absolute bottom-0 left-0 right-0 p-8 translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
                   <h3 className="text-white text-3xl font-bold mb-2 drop-shadow-lg">{dest.name}</h3>
                   <p className="text-slate-300 text-sm leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">{dest.desc}</p>
@@ -295,10 +301,10 @@ export default async function HomePage() {
       {/* ═══════════════ CTA BANNER ═══════════════ */}
       <section className="relative py-32 overflow-hidden">
         {/* Advanced gradients & noise */}
-        <div className="absolute inset-0 bg-slate-950" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/60 via-slate-950 to-slate-950" />
-        <Image src="/fairy-meadows.png" alt="Fairy Meadows" fill className="object-cover opacity-20 mix-blend-screen" />
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent" />
+        <div className="absolute inset-0 bg-slate-950 -z-20" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/60 via-slate-950 to-slate-950 -z-20" />
+        <Image src="https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=2000" alt="Fairy Meadows" fill className="object-cover opacity-20 mix-blend-screen -z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent -z-10" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center px-4">
           <div className="inline-block mb-6">

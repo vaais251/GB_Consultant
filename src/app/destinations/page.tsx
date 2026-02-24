@@ -11,7 +11,7 @@ const regions = [
     {
         name: 'Hunza Valley',
         tagline: 'The Crown Jewel of Karakoram',
-        image: '/hunza-valley.png',
+        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1000',
         highlights: ['Baltit Fort', 'Eagle\'s Nest', 'Attabad Lake', 'Karimabad Bazaar', 'Borith Lake'],
         description:
             'Hunza Valley is a paradise nestled between the Karakoram Range — famous for its ancient forts, blooming apricot orchards, and the legendary Karakoram Highway. A must-visit for culture, photography, and trekking.',
@@ -19,7 +19,7 @@ const regions = [
     {
         name: 'Skardu',
         tagline: 'Gateway to K2 & the Giants',
-        image: '/skardu.png',
+        image: 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=1000',
         highlights: ['Shangrila Resort', 'Upper Kachura Lake', 'Shigar Fort', 'Satpara Lake', 'Manthal Buddha Rock'],
         description:
             'Skardu is the launchpad for the world\'s most iconic treks — K2 Base Camp, Concordia, and the Baltoro Glacier. Surrounded by turquoise lakes and towering 8000ers, it\'s pure adventure.',
@@ -27,7 +27,7 @@ const regions = [
     {
         name: 'Fairy Meadows',
         tagline: 'The Meadow Beneath the Killer Mountain',
-        image: '/fairy-meadows.png',
+        image: 'https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1000',
         highlights: ['Nanga Parbat Base Camp', 'Alpine Meadows', 'Beyal Camp', 'Rupal Valley', 'Star Gazing'],
         description:
             'Perched at 3,300m, Fairy Meadows is a lush alpine plateau offering jaw-dropping views of Nanga Parbat — the world\'s 9th highest peak. A haven for trekkers and nature lovers.',
@@ -35,7 +35,7 @@ const regions = [
     {
         name: 'Deosai National Park',
         tagline: 'The Land of Giants',
-        image: '/deosai.png',
+        image: 'https://images.unsplash.com/photo-1418065460487-3ce7c0c16362?q=80&w=1000',
         highlights: ['Sheosar Lake', 'Himalayan Brown Bear', 'Bara Pani', 'Wildflower Plains', 'Night Sky'],
         description:
             'At 4,114m, Deosai is one of the highest plateaus on Earth — a vast, treeless expanse covered in wildflowers during summer and home to the endangered Himalayan brown bear.',
@@ -77,11 +77,10 @@ export default function DestinationsPage() {
     return (
         <>
             {/* Hero */}
-            <section className="relative pt-32 pb-24 overflow-hidden">
-                <div className="absolute inset-0 bg-slate-950" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950" />
-                <Image src="/skardu.png" alt="Skardu" fill className="object-cover opacity-30 mix-blend-screen animate-fade-in" priority />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20" />
+            <section className="relative pt-32 lg:pt-40 pb-20 overflow-hidden bg-slate-950">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950 -z-20" />
+                <Image src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=2000" alt="Skardu" fill className="object-cover opacity-30 mix-blend-screen animate-fade-in -z-10" priority />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20 -z-10" />
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
                     <div className="inline-flex items-center gap-2.5 bg-white/5 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10 shadow-2xl mb-8 animate-fade-in-up">
@@ -112,13 +111,12 @@ export default function DestinationsPage() {
                         {regions.map((region, i) => (
                             <div
                                 key={region.name}
-                                className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center ${i % 2 === 1 ? 'lg:direction-rtl' : ''
-                                    }`}
+                                className={`grid grid-cols-1 lg:grid-cols-2 gap-16 items-center`}
                             >
                                 {/* Image — alternate sides */}
-                                <div className={`relative h-[480px] lg:h-[600px] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-emerald-900/10 group ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-                                    <Image src={region.image} alt={region.name} fill className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-slate-900/10 to-transparent" />
+                                <div className={`relative h-[480px] lg:h-[600px] rounded-[2rem] overflow-hidden shadow-xl ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
+                                    <Image src={region.image} alt={region.name} fill className="object-cover hover:scale-105 transition-transform duration-700 ease-out -z-10" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-slate-950/10 to-transparent pointer-events-none" />
                                     <div className="absolute top-6 left-6">
                                         <span className="inline-block bg-white/20 backdrop-blur-md text-white text-sm font-semibold px-4 py-2 rounded-full border border-white/20 shadow-lg">
                                             {region.tagline}
@@ -170,11 +168,11 @@ export default function DestinationsPage() {
                         {partnerTours.map((tour) => (
                             <div
                                 key={tour.name}
-                                className="bg-slate-50 rounded-[2rem] p-10 border border-slate-200/60 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-900/5 hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden flex flex-col justify-between"
+                                className="bg-white rounded-[2rem] p-8 flex flex-col h-full border border-slate-200 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300 relative overflow-hidden group"
                             >
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-100 rounded-bl-full blur-3xl opacity-0 group-hover:opacity-50 transition-opacity duration-500 -z-10" />
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-50 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10" />
 
-                                <div>
+                                <div className="flex-1">
                                     <div className="flex flex-col sm:flex-row sm:items-start justify-between mb-8 gap-4">
                                         <div>
                                             <h3 className="text-2xl font-black text-slate-900 group-hover:text-emerald-600 transition-colors tracking-tight">
@@ -204,13 +202,15 @@ export default function DestinationsPage() {
                                     </div>
                                 </div>
 
-                                <Link
-                                    href="/auth"
-                                    className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-slate-900 hover:bg-emerald-600 text-white px-8 py-4 rounded-full text-sm font-bold transition-all shadow-lg shadow-slate-900/10 hover:shadow-emerald-600/30"
-                                >
-                                    Book This Tour
-                                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
-                                </Link>
+                                <div className="mt-8">
+                                    <Link
+                                        href="/auth"
+                                        className="inline-flex items-center justify-center gap-2 w-full sm:w-auto bg-slate-900 hover:bg-emerald-600 text-white px-8 py-4 rounded-full text-sm font-bold transition-all shadow-md hover:shadow-lg"
+                                    >
+                                        Book This Tour
+                                        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
+                                    </Link>
+                                </div>
                             </div>
                         ))}
                     </div>

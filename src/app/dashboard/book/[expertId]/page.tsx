@@ -33,17 +33,17 @@ interface PreConsultationData {
 
 // ─── Step Indicator ───
 function StepIndicator({ current }: { current: number }) {
-    const steps = ['Expert', 'Date & Time', 'Details', 'Confirm'];
+    const steps = ['Details & Schedule', 'Review & Pay'];
     return (
         <div className="flex items-center gap-2 mb-8">
             {steps.map((label, i) => (
                 <div key={label} className="flex items-center gap-2">
                     <div
                         className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold transition-all ${i < current
-                                ? 'bg-emerald-500 text-white'
-                                : i === current
-                                    ? 'bg-emerald-500 text-white ring-4 ring-emerald-100'
-                                    : 'bg-slate-100 text-slate-400'
+                            ? 'bg-emerald-500 text-white'
+                            : i === current
+                                ? 'bg-emerald-500 text-white ring-4 ring-emerald-100'
+                                : 'bg-slate-100 text-slate-400'
                             }`}
                     >
                         {i < current ? '✓' : i + 1}
@@ -52,7 +52,7 @@ function StepIndicator({ current }: { current: number }) {
                         {label}
                     </span>
                     {i < steps.length - 1 && (
-                        <div className={`w-8 h-0.5 ${i < current ? 'bg-emerald-500' : 'bg-slate-200'}`} />
+                        <div className={`w-12 h-0.5 ${i < current ? 'bg-emerald-500' : 'bg-slate-200'}`} />
                     )}
                 </div>
             ))}
@@ -137,32 +137,6 @@ export default function BookingFlowPage({ params }: { params: Promise<{ expertId
             });
     }, [expertId]);
 
-    // Fetch slots when date changes
-    const fetchSlots = useCallback(async (date: string) => {
-        if (!expertId || !date) return;
-        setLoadingSlots(true);
-        setSelectedHour(null);
-        try {
-            const res = await fetch(`/api/experts/${expertId}/availability?date=${date}`);
-            const data = await res.json();
-            setSlots(data.slots || []);
-        } catch {
-            setSlots([]);
-        }
-        setLoadingSlots(false);
-    }, [expertId]);
-
-    useEffect(() => {
-        if (selectedDate) fetchSlots(selectedDate);
-    }, [selectedDate, fetchSlots]);
-
-    // Generate date options (next 14 days)
-    const dateOptions = Array.from({ length: 14 }, (_, i) => {
-        const d = new Date();
-        d.setDate(d.getDate() + i + 1);
-        return d.toISOString().split('T')[0];
-    });
-
     // Toggle interest
     const toggleInterest = (interest: string) => {
         setFormData((prev) => ({
@@ -196,18 +170,41 @@ export default function BookingFlowPage({ params }: { params: Promise<{ expertId
                 scheduledAt: data.booking.scheduledAt,
                 totalAmount: data.booking.totalAmount,
             });
-            setStep(4); // Success
+            setStep(2); // Success
         } catch (err: unknown) {
             const message = err instanceof Error ? err.message : 'Booking failed';
             setError(message);
         }
         setSubmitting(false);
     };
+    const fetchSlots = useCallback(async (date: string) => {
+        if (!expertId || !date) return;
+        setLoadingSlots(true);
+        setSelectedHour(null);
+        try {
+            const res = await fetch(`/api/experts/${expertId}/availability?date=${date}`);
+            const data = await res.json();
+            setSlots(data.slots || []);
+        } catch {
+            setSlots([]);
+        }
+        setLoadingSlots(false);
+    }, [expertId]);
+
+    useEffect(() => {
+        if (selectedDate) fetchSlots(selectedDate);
+    }, [selectedDate, fetchSlots]);
+
+    // Generate date options (next 14 days)
+    const dateOptions = Array.from({ length: 14 }, (_, i) => {
+        const d = new Date();
+        d.setDate(d.getDate() + i + 1);
+        return d.toISOString().split('T')[0];
+    });
+
 
     // Validation checks
-    const canGoStep2 = !!expert;
-    const canGoStep3 = !!selectedDate && selectedHour !== null;
-    const canGoStep4 = formData.nationality && formData.travelDateFrom && formData.travelDateTo && formData.interests.length > 0;
+    const canGoStep2 = !!expert && !!selectedDate && selectedHour !== null && formData.nationality && formData.travelDateFrom && formData.travelDateTo && formData.interests.length > 0;
 
     if (loading) {
         return (
@@ -218,7 +215,7 @@ export default function BookingFlowPage({ params }: { params: Promise<{ expertId
     }
 
     // ─── SUCCESS STATE ───
-    if (step === 4 && bookingResult) {
+    if (step === 2 && bookingResult) {
         return (
             <div className="max-w-lg mx-auto text-center py-12">
                 <div className="w-20 h-20 rounded-full bg-emerald-100 flex items-center justify-center mx-auto mb-6">
@@ -262,7 +259,7 @@ export default function BookingFlowPage({ params }: { params: Promise<{ expertId
                 <div className="flex gap-3 justify-center">
                     <button
                         onClick={() => router.push('/dashboard/bookings')}
-                        className="px-6 py-3 bg-slate-900 text-white rounded-xl text-sm font-medium hover:bg-slate-800 transition"
+                        className="px-6 py-3 bg-slate-900 text-white rounded-xl text-sm font-medium hover:bg-slate-800 transition shadow"
                     >
                         View My Bookings
                     </button>
@@ -290,226 +287,179 @@ export default function BookingFlowPage({ params }: { params: Promise<{ expertId
                 </div>
             )}
 
-            {/* ═══ STEP 0: Confirm Expert ═══ */}
+            {/* ═══ STEP 0: DETAILS & SCHEDULE ═══ */}
             {step === 0 && expert && (
-                <div className="bg-white rounded-2xl border border-slate-100 overflow-hidden">
-                    <div className="relative h-48">
-                        <Image
-                            src={expert.expertProfile?.photoUrl || '/passu-cones.png'}
-                            alt={expert.fullName}
-                            fill
-                            className="object-cover"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent" />
-                        <div className="absolute bottom-4 left-5">
-                            <h2 className="text-white text-xl font-bold">{expert.fullName}</h2>
-                            <p className="text-emerald-300 text-sm font-medium">${expert.expertProfile?.baseRate}/hr</p>
-                        </div>
-                    </div>
-                    <div className="p-6">
-                        <p className="text-slate-500 text-sm leading-relaxed mb-4">{expert.expertProfile?.bio}</p>
-                        <div className="flex flex-wrap gap-1.5 mb-6">
-                            {expert.expertProfile?.languages?.map((lang) => (
-                                <span key={lang} className="px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-medium">
-                                    {lang}
-                                </span>
-                            ))}
-                        </div>
-                        <button
-                            onClick={() => setStep(1)}
-                            disabled={!canGoStep2}
-                            className="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-semibold text-sm hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/20"
-                        >
-                            Continue — Select Date & Time
-                        </button>
-                    </div>
-                </div>
-            )}
-
-            {/* ═══ STEP 1: Pick Date & Time ═══ */}
-            {step === 1 && (
-                <div className="bg-white rounded-2xl border border-slate-100 p-6">
-                    <h2 className="text-lg font-bold text-slate-900 mb-1">Select Date & Time</h2>
-                    <p className="text-slate-500 text-sm mb-6">Choose from {expert?.fullName}&apos;s available slots.</p>
-
-                    {/* Date Grid */}
-                    <div className="mb-6">
-                        <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Pick a Date</p>
-                        <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
-                            {dateOptions.map((d) => {
-                                const date = new Date(d + 'T00:00:00');
-                                const isSelected = selectedDate === d;
-                                return (
-                                    <button
-                                        key={d}
-                                        onClick={() => setSelectedDate(d)}
-                                        className={`p-2 rounded-xl text-center transition-all border ${isSelected
-                                                ? 'bg-emerald-500 text-white border-emerald-500 shadow-lg shadow-emerald-500/20'
-                                                : 'bg-slate-50 text-slate-700 border-slate-100 hover:border-emerald-300'
-                                            }`}
-                                    >
-                                        <p className="text-[10px] font-medium uppercase">
-                                            {date.toLocaleDateString('en-US', { weekday: 'short' })}
-                                        </p>
-                                        <p className="text-lg font-bold">{date.getDate()}</p>
-                                        <p className="text-[10px]">
-                                            {date.toLocaleDateString('en-US', { month: 'short' })}
-                                        </p>
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    {/* Time Slots */}
-                    {selectedDate && (
-                        <div>
-                            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">Available Time Slots</p>
-                            {loadingSlots ? (
-                                <div className="flex items-center justify-center py-8">
-                                    <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
-                                </div>
-                            ) : slots.length === 0 ? (
-                                <div className="text-center py-8 bg-slate-50 rounded-xl">
-                                    <p className="text-slate-400 text-sm">No available slots on this day.</p>
-                                    <p className="text-slate-400 text-xs mt-1">Try selecting a different date.</p>
-                                </div>
-                            ) : (
-                                <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                                    {slots.map((slot) => (
-                                        <button
-                                            key={slot.hour}
-                                            onClick={() => slot.available && setSelectedHour(slot.hour)}
-                                            disabled={!slot.available}
-                                            className={`px-3 py-2.5 rounded-xl text-sm font-medium transition-all border ${!slot.available
-                                                    ? 'bg-slate-50 text-slate-300 border-slate-100 cursor-not-allowed line-through'
-                                                    : selectedHour === slot.hour
-                                                        ? 'bg-emerald-500 text-white border-emerald-500 shadow-lg shadow-emerald-500/20'
-                                                        : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-300'
-                                                }`}
-                                        >
-                                            {slot.label.split(' – ')[0]}
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    <div className="flex gap-3 mt-8">
-                        <button
-                            onClick={() => setStep(0)}
-                            className="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium hover:bg-slate-200 transition"
-                        >
-                            ← Back
-                        </button>
-                        <button
-                            onClick={() => setStep(2)}
-                            disabled={!canGoStep3}
-                            className="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/20"
-                        >
-                            Continue — Fill Details
-                        </button>
-                    </div>
-                </div>
-            )}
-
-            {/* ═══ STEP 2: Pre-Consultation Form ═══ */}
-            {step === 2 && (
-                <div className="bg-white rounded-2xl border border-slate-100 p-6">
-                    <h2 className="text-lg font-bold text-slate-900 mb-1">Pre-Consultation Details</h2>
-                    <p className="text-slate-500 text-sm mb-6">Help your expert prepare by sharing your travel plans.</p>
-
-                    <div className="space-y-5">
-                        {/* Nationality */}
-                        <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-1.5">Nationality *</label>
-                            <input
-                                type="text"
-                                value={formData.nationality}
-                                onChange={(e) => setFormData({ ...formData, nationality: e.target.value })}
-                                placeholder="e.g., United States"
-                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                <div className="space-y-6">
+                    {/* Expert Header */}
+                    <div className="bg-white rounded-2xl border border-slate-100 overflow-hidden flex items-center p-4">
+                        <div className="relative w-24 h-24 rounded-xl overflow-hidden shrink-0">
+                            <Image
+                                src={expert.expertProfile?.photoUrl || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=200'}
+                                alt={expert.fullName}
+                                fill
+                                className="object-cover"
                             />
                         </div>
-
-                        {/* Travel Dates */}
-                        <div className="grid grid-cols-2 gap-4">
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1.5">Travel From *</label>
-                                <input
-                                    type="date"
-                                    value={formData.travelDateFrom}
-                                    onChange={(e) => setFormData({ ...formData, travelDateFrom: e.target.value })}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
-                                />
-                            </div>
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1.5">Travel To *</label>
-                                <input
-                                    type="date"
-                                    value={formData.travelDateTo}
-                                    onChange={(e) => setFormData({ ...formData, travelDateTo: e.target.value })}
-                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
-                                />
-                            </div>
-                        </div>
-
-                        {/* Interests */}
-                        <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-2">Interests * <span className="text-slate-400 font-normal">(select at least one)</span></label>
-                            <div className="flex flex-wrap gap-2">
-                                {INTEREST_OPTIONS.map((interest) => (
-                                    <button
-                                        key={interest}
-                                        type="button"
-                                        onClick={() => toggleInterest(interest)}
-                                        className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${formData.interests.includes(interest)
-                                                ? 'bg-emerald-500 text-white border-emerald-500'
-                                                : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-300'
-                                            }`}
-                                    >
-                                        {interest}
-                                    </button>
+                        <div className="ml-5">
+                            <h2 className="text-lg font-bold text-slate-900">{expert.fullName}</h2>
+                            <p className="text-emerald-600 text-sm font-bold mb-2">${expert.expertProfile?.baseRate}/hr</p>
+                            <div className="flex flex-wrap gap-1">
+                                {expert.expertProfile?.languages?.map((lang) => (
+                                    <span key={lang} className="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full text-[10px] font-medium uppercase tracking-wider">
+                                        {lang}
+                                    </span>
                                 ))}
                             </div>
                         </div>
-
-                        {/* Questions */}
-                        <div>
-                            <label className="block text-sm font-medium text-slate-700 mb-1.5">Specific Questions</label>
-                            <textarea
-                                value={formData.specificQuestions}
-                                onChange={(e) => setFormData({ ...formData, specificQuestions: e.target.value })}
-                                placeholder="Any specific questions or requirements for your expert?"
-                                rows={3}
-                                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition resize-none"
-                            />
-                        </div>
                     </div>
 
-                    <div className="flex gap-3 mt-8">
-                        <button
-                            onClick={() => setStep(1)}
-                            className="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium hover:bg-slate-200 transition"
-                        >
-                            ← Back
-                        </button>
-                        <button
-                            onClick={() => setStep(3)}
-                            disabled={!canGoStep4}
-                            className="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/20"
-                        >
-                            Continue — Review & Confirm
-                        </button>
+                    <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+                        <h2 className="text-xl font-bold text-slate-900 mb-1">Select Date & Time</h2>
+                        <p className="text-slate-500 text-sm mb-6">Choose from {expert?.fullName}&apos;s available slots.</p>
+
+                        {/* Date Grid */}
+                        <div className="mb-6">
+                            <div className="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                                {dateOptions.map((d) => {
+                                    const date = new Date(d + 'T00:00:00');
+                                    const isSelected = selectedDate === d;
+                                    return (
+                                        <button
+                                            key={d}
+                                            onClick={() => setSelectedDate(d)}
+                                            className={`p-2 rounded-xl text-center transition-all border ${isSelected
+                                                ? 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20'
+                                                : 'bg-slate-50 text-slate-700 border-slate-100 hover:border-emerald-300'
+                                                }`}
+                                        >
+                                            <p className="text-[10px] font-medium uppercase">
+                                                {date.toLocaleDateString('en-US', { weekday: 'short' })}
+                                            </p>
+                                            <p className="text-lg font-bold">{date.getDate()}</p>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* Time Slots */}
+                        {selectedDate && (
+                            <div className="mb-8 p-4 bg-slate-50 rounded-xl border border-slate-100">
+                                <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-3">Available Time Slots</p>
+                                {loadingSlots ? (
+                                    <div className="flex items-center justify-center py-4">
+                                        <div className="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+                                    </div>
+                                ) : slots.length === 0 ? (
+                                    <p className="text-slate-400 text-sm py-2">No available slots on this day.</p>
+                                ) : (
+                                    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
+                                        {slots.map((slot) => (
+                                            <button
+                                                key={slot.hour}
+                                                onClick={() => slot.available && setSelectedHour(slot.hour)}
+                                                disabled={!slot.available}
+                                                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${!slot.available
+                                                    ? 'bg-slate-100 text-slate-400 cursor-not-allowed line-through opacity-50'
+                                                    : selectedHour === slot.hour
+                                                        ? 'bg-emerald-500 text-white shadow-sm'
+                                                        : 'bg-white text-slate-700 border border-slate-200 hover:border-emerald-400'
+                                                    }`}
+                                            >
+                                                {slot.label.split(' – ')[0]}
+                                            </button>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        )}
+
+                        <hr className="border-slate-100 my-8" />
+
+                        <h2 className="text-xl font-bold text-slate-900 mb-1">Pre-Consultation Form</h2>
+                        <p className="text-slate-500 text-sm mb-6">Help your expert prepare by sharing your plans.</p>
+
+                        <div className="space-y-5">
+                            <div>
+                                <label className="block text-sm font-medium text-slate-700 mb-1.5 line-clamp-1">Nationality *</label>
+                                <input
+                                    type="text"
+                                    value={formData.nationality}
+                                    onChange={(e) => setFormData({ ...formData, nationality: e.target.value })}
+                                    placeholder="e.g., United States"
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                                />
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Travel From *</label>
+                                    <input
+                                        type="date"
+                                        value={formData.travelDateFrom}
+                                        onChange={(e) => setFormData({ ...formData, travelDateFrom: e.target.value })}
+                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                                    />
+                                </div>
+                                <div>
+                                    <label className="block text-sm font-medium text-slate-700 mb-1.5">Travel To *</label>
+                                    <input
+                                        type="date"
+                                        value={formData.travelDateTo}
+                                        onChange={(e) => setFormData({ ...formData, travelDateTo: e.target.value })}
+                                        className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition"
+                                    />
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-medium text-slate-700 mb-2">Interests *</label>
+                                <div className="flex flex-wrap gap-2">
+                                    {INTEREST_OPTIONS.map((interest) => (
+                                        <button
+                                            key={interest}
+                                            type="button"
+                                            onClick={() => toggleInterest(interest)}
+                                            className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${formData.interests.includes(interest)
+                                                ? 'bg-emerald-500 text-white border-emerald-500'
+                                                : 'bg-white text-slate-600 border-slate-200 hover:border-emerald-400'
+                                                }`}
+                                        >
+                                            {interest}
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+
+                            <div>
+                                <label className="block text-sm font-medium text-slate-700 mb-1.5">Specific Questions</label>
+                                <textarea
+                                    value={formData.specificQuestions}
+                                    onChange={(e) => setFormData({ ...formData, specificQuestions: e.target.value })}
+                                    placeholder="Any questions for your expert?"
+                                    rows={3}
+                                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition resize-none"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="mt-8">
+                            <button
+                                onClick={() => setStep(1)}
+                                disabled={!canGoStep2}
+                                className="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-bold text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/25"
+                            >
+                                Continue to Review & Pay
+                            </button>
+                        </div>
                     </div>
                 </div>
             )}
 
-            {/* ═══ STEP 3: Review & Pay ═══ */}
-            {step === 3 && (
-                <div className="bg-white rounded-2xl border border-slate-100 p-6">
-                    <h2 className="text-lg font-bold text-slate-900 mb-1">Review & Confirm</h2>
+            {/* ═══ STEP 1: Review & Pay ═══ */}
+            {step === 1 && (
+                <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-sm">
+                    <h2 className="text-xl font-bold text-slate-900 mb-1">Review & Confirm</h2>
                     <p className="text-slate-500 text-sm mb-6">Please review your booking details before confirming.</p>
 
                     <div className="space-y-4 mb-8">
@@ -560,7 +510,7 @@ export default function BookingFlowPage({ params }: { params: Promise<{ expertId
 
                     <div className="flex gap-3">
                         <button
-                            onClick={() => setStep(2)}
+                            onClick={() => setStep(0)}
                             className="px-5 py-3 bg-slate-100 text-slate-700 rounded-xl text-sm font-medium hover:bg-slate-200 transition"
                         >
                             ← Back
@@ -568,13 +518,13 @@ export default function BookingFlowPage({ params }: { params: Promise<{ expertId
                         <button
                             onClick={handleSubmit}
                             disabled={submitting}
-                            className="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-semibold text-sm disabled:opacity-60 hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/20"
+                            className="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl font-bold text-sm hover:from-emerald-400 hover:to-teal-400 transition-all shadow-lg shadow-emerald-500/30 flex items-center justify-center gap-2 disabled:opacity-60"
                         >
                             {submitting ? (
-                                <span className="flex items-center justify-center gap-2">
-                                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                                <>
+                                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                                     Processing Payment...
-                                </span>
+                                </>
                             ) : (
                                 `Confirm & Pay $${expert?.expertProfile?.baseRate?.toFixed(2)}`
                             )}

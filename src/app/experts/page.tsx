@@ -11,14 +11,19 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 async function getActiveExperts() {
-    return prisma.user.findMany({
-        where: {
-            role: 'EXPERT',
-            expertProfile: { isActive: true },
-        },
-        include: { expertProfile: true },
-        orderBy: { createdAt: 'desc' },
-    });
+    try {
+        return await prisma.user.findMany({
+            where: {
+                role: 'EXPERT',
+                expertProfile: { isActive: true },
+            },
+            include: { expertProfile: true },
+            orderBy: { createdAt: 'desc' },
+        });
+    } catch {
+        console.error('Failed to fetch experts — database may be offline.');
+        return [];
+    }
 }
 
 export default async function ExpertsPage() {
@@ -27,17 +32,16 @@ export default async function ExpertsPage() {
     return (
         <>
             {/* Hero */}
-            <section className="relative pt-32 pb-24 overflow-hidden">
-                <div className="absolute inset-0 bg-slate-950" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950" />
+            <section className="relative pt-32 lg:pt-40 pb-24 overflow-hidden bg-slate-950">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950 -z-20" />
                 <Image
-                    src="/hunza-valley.png"
-                    alt="Hunza Valley"
+                    src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2000"
+                    alt="Mountains of Gilgit-Baltistan"
                     fill
-                    className="object-cover opacity-30 mix-blend-screen animate-fade-in"
+                    className="object-cover opacity-30 mix-blend-screen animate-fade-in -z-10"
                     priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20 -z-10" />
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
                     <div className="inline-flex items-center gap-2.5 bg-white/5 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10 shadow-2xl mb-8 animate-fade-in-up">
@@ -90,9 +94,9 @@ export default async function ExpertsPage() {
                                 ))}
                             </div>
                         </div>
-                        <div className="order-1 lg:order-2 relative h-[600px] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-emerald-900/10 group">
-                            <Image src="/fairy-meadows.png" alt="Fairy Meadows trek" fill className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-80" />
+                        <div className="order-1 lg:order-2 relative h-[400px] lg:h-[600px] w-full rounded-[2rem] overflow-hidden shadow-xl group">
+                            <Image src="https://images.unsplash.com/photo-1522163182402-834f871fd851?q=80&w=1600" alt="Fairy Meadows trek" fill className="object-cover hover:scale-105 transition-transform duration-700 ease-out -z-10" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-80 pointer-events-none" />
                         </div>
                     </div>
                 </div>
@@ -120,17 +124,17 @@ export default async function ExpertsPage() {
                             {experts.map((expert) => (
                                 <div
                                     key={expert.id}
-                                    className="bg-white rounded-[2rem] border border-slate-100 overflow-hidden hover:shadow-2xl hover:shadow-slate-200/50 hover:border-emerald-100 transition-all duration-300 group flex flex-col"
+                                    className="bg-white rounded-[2rem] border border-slate-200 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full"
                                 >
                                     {/* Photo header */}
-                                    <div className="relative h-72 overflow-hidden">
+                                    <div className="relative h-72 w-full overflow-hidden">
                                         <Image
-                                            src={expert.expertProfile?.photoUrl || '/passu-cones.png'}
+                                            src={expert.expertProfile?.photoUrl || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800'}
                                             alt={expert.fullName}
                                             fill
-                                            className="object-cover group-hover:scale-110 transition-transform duration-700 ease-in-out"
+                                            className="object-cover hover:scale-110 transition-transform duration-700 ease-in-out -z-10"
                                         />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/30 to-transparent opacity-90" />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent opacity-90 pointer-events-none" />
                                         <div className="absolute top-5 right-5 flex items-center gap-2 bg-white/20 backdrop-blur-md border border-white/20 px-3 py-1.5 rounded-full shadow-lg">
                                             <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,1)] animate-pulse" />
                                             <span className="text-white text-xs font-semibold tracking-wide">Available</span>
@@ -182,10 +186,9 @@ export default async function ExpertsPage() {
             </section>
 
             {/* CTA */}
-            <section className="relative py-28 overflow-hidden">
-                <div className="absolute inset-0 bg-slate-950" />
-                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/60 via-slate-950 to-slate-950" />
-                <Image src="/passu-cones.png" alt="Passu Cones" fill className="object-cover opacity-10 mix-blend-screen" />
+            <section className="relative py-28 overflow-hidden bg-slate-950">
+                <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/60 via-slate-950 to-slate-950 -z-20" />
+                <Image src="https://images.unsplash.com/photo-1454496522488-7a8e488e8606?q=80&w=2000" alt="Karakoram mountains" fill className="object-cover opacity-10 mix-blend-screen -z-10" />
 
                 <div className="relative z-10 max-w-3xl mx-auto text-center px-4">
                     <h2 className="text-4xl md:text-5xl font-black text-white mb-6 drop-shadow-2xl">

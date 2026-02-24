@@ -72,14 +72,13 @@ export default function PricingPage() {
     return (
         <>
             {/* Hero */}
-            <section className="relative pt-32 pb-24 overflow-hidden">
-                <div className="absolute inset-0 bg-slate-950" />
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950" />
-                <Image src="/deosai.png" alt="Deosai Plains" fill className="object-cover opacity-30 mix-blend-screen animate-fade-in" priority />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20" />
+            <section className="relative pt-32 lg:pt-40 pb-20 overflow-hidden bg-slate-950">
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-950/80 to-slate-950 -z-20" />
+                <Image src="https://images.unsplash.com/photo-1418065460487-3ce7c0c16362?q=80&w=2000" alt="Deosai Plains" fill className="object-cover opacity-30 mix-blend-screen -z-10" priority />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-50 via-slate-950/40 to-slate-950/20 -z-10" />
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mt-12">
-                    <div className="inline-flex items-center gap-2.5 bg-white/5 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10 shadow-2xl mb-8 animate-fade-in-up">
+                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <div className="inline-flex items-center gap-2.5 bg-white/5 backdrop-blur-xl px-4 py-2 rounded-full border border-white/10 shadow-2xl mb-8">
                         <div className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)] animate-pulse" />
                         <span className="text-xs font-semibold text-emerald-50 uppercase tracking-wider">
                             Cost-Effective Plans
@@ -101,9 +100,9 @@ export default function PricingPage() {
                         {plans.map((plan) => (
                             <div
                                 key={plan.name}
-                                className={`relative rounded-[2.5rem] p-10 flex flex-col transition-all duration-500 group ${plan.highlight
-                                    ? 'bg-gradient-to-b from-emerald-600 to-teal-700 text-white shadow-2xl shadow-emerald-900/20 scale-100 md:scale-105 z-10 border border-emerald-500/50'
-                                    : 'bg-white border border-slate-200/60 hover:border-emerald-300 hover:shadow-2xl hover:shadow-emerald-900/5 hover:-translate-y-2'
+                                className={`relative rounded-[2rem] p-8 flex flex-col h-full transition-all duration-300 group ${plan.highlight
+                                    ? 'bg-gradient-to-b from-emerald-600 to-teal-700 text-white shadow-xl shadow-emerald-900/10 md:scale-105 z-10 border border-emerald-500/50'
+                                    : 'bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1'
                                     }`}
                             >
                                 {plan.badge && (
@@ -200,9 +199,9 @@ export default function PricingPage() {
                                 ))}
                             </div>
                         </div>
-                        <div className="relative h-[600px] rounded-[2.5rem] overflow-hidden shadow-2xl shadow-slate-200/50 group">
-                            <Image src="/hunza-valley.png" alt="Hunza Valley" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent" />
+                        <div className="relative h-[400px] lg:h-[600px] w-full rounded-[2rem] overflow-hidden shadow-xl">
+                            <Image src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600" alt="Hunza Valley" fill className="object-cover hover:scale-105 transition-transform duration-700 -z-10" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/40 to-transparent pointer-events-none" />
                         </div>
                     </div>
                 </div>
@@ -216,17 +215,16 @@ export default function PricingPage() {
                         <h2 className="text-4xl md:text-5xl font-black text-slate-900 mt-4 tracking-tight">Enhance Your Experience</h2>
                     </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {addOns.map((addon) => (
                             <div
                                 key={addon.name}
-                                className="bg-white rounded-[2rem] p-8 border border-slate-200/60 hover:border-emerald-500/30 hover:shadow-2xl hover:shadow-emerald-900/5 transition-all duration-300 hover:-translate-y-1 relative group"
+                                className="bg-white rounded-[2rem] p-6 flex flex-col h-full border border-slate-200 hover:border-emerald-500/30 hover:shadow-lg transition-all duration-300"
                             >
-                                <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10" />
-                                <div className="w-14 h-14 rounded-2xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-6 group-hover:bg-emerald-500 group-hover:text-white transition-colors duration-300 shadow-sm">
+                                <div className="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600 mb-5">
                                     <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.5v15m7.5-7.5h-15" /></svg>
                                 </div>
-                                <h4 className="font-bold text-slate-900 mb-2 group-hover:text-emerald-700 transition-colors">{addon.name}</h4>
+                                <h4 className="font-bold text-slate-900 mb-2">{addon.name}</h4>
                                 <p className="text-emerald-600 font-black text-lg mb-3 tracking-tight">{addon.price}</p>
                                 <p className="text-slate-500 text-[15px] leading-relaxed">{addon.desc}</p>
                             </div>
